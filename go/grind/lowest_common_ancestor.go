@@ -1,12 +1,5 @@
 package grind
 
-// Definition for a binary tree node.
-type TreeNode struct {
-	Val   int
-	Left  *TreeNode
-	Right *TreeNode
-}
-
 func lowestCommonAncestor(root, p, q *TreeNode) *TreeNode {
 	// base case until root is nil or equals to p or q
 	if root == nil || root == p || root == q {

@@ -4,13 +4,6 @@ import (
 	"math"
 )
 
-// Definition for a binary tree node.
-type treeNode struct {
-	Val   int
-	Left  *TreeNode
-	Right *TreeNode
-}
-
 /*
 			1
 		   /	     \
@@ -78,19 +71,19 @@ type treeNode struct {
 //
 // }
 
-func checkIsBalanced(root *treeNode) (bool, int) {
+func checkIsBalanced(root *TreeNode) (bool, int) {
 	if root == nil {
 		return true, 0
 	}
-	leftBalanced, leftHeight := checkIsBalanced((*treeNode)(root.Left))
-	rightBalanced, rightHeight := checkIsBalanced((*treeNode)(root.Right))
+	leftBalanced, leftHeight := checkIsBalanced(root.Left)
+	rightBalanced, rightHeight := checkIsBalanced(root.Right)
 
 	balanced := (leftBalanced && rightBalanced && math.Abs(float64(leftHeight)-float64(rightHeight)) <= 1)
 	height := math.Max(float64(leftHeight), float64(rightHeight)) + 1
 	return balanced, int(height)
 }
 
-func isBalanced(root *treeNode) bool {
+func isBalanced(root *TreeNode) bool {
 	balanced, _ := checkIsBalanced(root)
 	return balanced
 }
